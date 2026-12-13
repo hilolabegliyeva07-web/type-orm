@@ -1,5 +1,5 @@
 import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from 'typeorm';
-import { UserRole } from '../../shared/enums/auth.enum.js';
+import { UserRole } from '../../shared/enums/user.enum.js';
 
 @Entity({ name: 'auth' })
 export class Auth {
@@ -18,7 +18,7 @@ export class Auth {
   @Column({ type: 'enum', enum: UserRole, default: UserRole.USER })
   role: UserRole;
 
-  @Column({ default: false })
+  @Column({ type: "boolean", default: false })
   isVerified: boolean;
 
   @Column({ type: 'varchar', nullable: true })

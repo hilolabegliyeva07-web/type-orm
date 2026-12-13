@@ -14,21 +14,24 @@ import { Repository } from 'typeorm';
 import { MailService } from '../mail/mail.service.js';
 import { Auth } from './entities/auth.entity.js';
 import { LoginDto } from './dto/login.dto.js';
-import { RegisterDto } from './dto/register.dto.js';
-import { ResendOtpDto } from './dto/resend-otp.dto.js';
+import { CreateAuthDto } from './dto/create-auth.dto.js';
 import { VerifyOtpDto } from './dto/verify-otp.dto.js';
+import { ResendOtpDto } from './dto/resend-otp.dto.js';
 
 const OTP_TTL_MS = 5 * 60 * 1000;
 
 @Injectable()
 export class AuthService {
+  create(createAuthDto: CreateAuthDto) {
+    throw new Error('Method not implemented.');
+  }
   constructor(
     @InjectRepository(Auth) private readonly authRepo: Repository<Auth>,
     private readonly jwtService: JwtService,
     private readonly mailService: MailService,
   ) {}
 
-  async register(dto: RegisterDto) {
+  async register(dto: CreateAuthDto) {
     const email = dto.email.toLowerCase();
 
     const byEmail = await this.authRepo.findOneBy({ email });
@@ -42,7 +45,6 @@ export class AuthService {
     const password = await bcrypt.hash(dto.password, 10);
     const { otp, otpTime } = this.createOtp();
 
-    // Tasdiqlanmagan akkaunt qayta ro'yxatdan o'tsa, ma'lumotlari yangilanadi
     const user = this.authRepo.create({
       ...(byEmail ?? {}),
       username: dto.username,

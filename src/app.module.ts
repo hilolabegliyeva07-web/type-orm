@@ -3,6 +3,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UsersModule } from './users/users.module.js';
 import { AuthModule } from './auth/auth.module.js';
+import { ArticleModule } from './article/article.module.js';
 
 @Module({
   imports: [
@@ -17,12 +18,12 @@ import { AuthModule } from './auth/auth.module.js';
         password: config.get('DB_PASSWORD'),
         database: config.get('DB_NAME'),
         autoLoadEntities: true,
-        synchronize: true, 
+        synchronize: true,
       }),
     }),
     UsersModule,
     AuthModule,
+    ArticleModule,
   ],
 })
-
 export class AppModule {}
