@@ -9,7 +9,5 @@ export class CreateArticleDto {
     @IsString()
     @ApiProperty({default: "Biror mavzu"})
     content: string;
-
-    // @IsString()
-    // backgroundImage: string;
 }
+

@@ -2,10 +2,12 @@ import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { AppModule } from './app.module.js';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { NestExpressApplication } from '@nestjs/platform-express';
+import { join } from "path"
 
 async function bootstrap() {
 
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
   app.useGlobalPipes(new ValidationPipe({
     whitelist: true,
@@ -19,8 +21,8 @@ async function bootstrap() {
     .setVersion("1.0.0")
     .addBearerAuth({
       type: "http",
-      scheme: "Bearer",
-      in: "headers",
+      scheme: "bearer",
+      in: "header",
       bearerFormat: "JWT",
       description: "Token kiritish",
     },
@@ -33,6 +35,8 @@ async function bootstrap() {
         persistAuthorization: true
       }
     });
+
+    app.useStaticAssets(join(process.cwd(), 'uploads'), )
 
   await app.listen(process.env.PORT ?? 3000);
 }

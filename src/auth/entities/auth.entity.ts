@@ -1,5 +1,6 @@
-import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, CreateDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, type Relation } from 'typeorm';
 import { UserRole } from '../../shared/enums/user.enum.js';
+import { Article } from '../../article/entities/article.entity.js';
 
 @Entity({ name: 'auth' })
 export class Auth {
@@ -18,7 +19,7 @@ export class Auth {
   @Column({ type: 'enum', enum: UserRole, default: UserRole.USER })
   role: UserRole;
 
-  @Column({ type: "boolean", default: false })
+  @Column({ type: 'boolean', default: false })
   isVerified: boolean;
 
   @Column({ type: 'varchar', nullable: true })
@@ -29,4 +30,8 @@ export class Auth {
 
   @CreateDateColumn()
   createdAt: Date;
+
+  // relations
+  @OneToMany(() => Article, (article) => article.author)
+  articles: Relation<Article[]>;
 }
