@@ -2,8 +2,10 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UsersModule } from './users/users.module.js';
-import { AuthModule } from './auth/auth.module.js';
-import { ArticleModule } from './article/article.module.js';
+import { AuthModule } from './modules/auth/auth.module.js';
+import { ArticleModule } from './modules/article/article.module.js';
+import { ArticleDetailsModule } from './modules/article-details/article-details.module.js';
+import { TagModule } from './modules/tag/tag.module.js';
 
 @Module({
   imports: [
@@ -24,6 +26,8 @@ import { ArticleModule } from './article/article.module.js';
     UsersModule,
     AuthModule,
     ArticleModule,
+    ArticleDetailsModule,
+    TagModule,
   ],
 })
 export class AppModule {}

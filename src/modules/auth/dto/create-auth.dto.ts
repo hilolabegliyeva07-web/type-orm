@@ -2,44 +2,41 @@ import { ApiProperty } from '@nestjs/swagger';
 import { IsEmail, IsString, MinLength } from 'class-validator';
 
 export class CreateAuthDto {
-  @ApiProperty()
   @IsString()
   @MinLength(3)
-  @ApiProperty({ default: "hilola" })
+  @ApiProperty({ default: 'ali' })
   username: string;
 
-  @ApiProperty()
   @IsEmail()
-  @ApiProperty({ default: "hilolabegliyeva07@gmail.com"})
+  @MinLength(12)
+  @ApiProperty({ default: 'example@gmail.com' })
   email: string;
 
-  @ApiProperty()
   @IsString()
   @MinLength(8)
-  @ApiProperty({ default: "12345678"})
+  @ApiProperty({ default: 'ali123412' })
   password: string;
 }
 
 export class VerifyAuthDto {
-  @ApiProperty()
   @IsEmail()
-  @ApiProperty({ default: "hilolabegliyeva07@gmail.com"})
+  @MinLength(12)
+  @ApiProperty({ default: 'example@gmail.com' })
   email: string;
 
-  @ApiProperty()
   @IsString()
-   @ApiProperty({ default: "123456"})
+  @ApiProperty({ default: '123456' })
   otp: string;
 }
 
 export class CreateLoginDto {
-  @ApiProperty()
   @IsEmail()
-  @ApiProperty({ default: "hilolabegliyeva07@gmail.com"})
+  @MinLength(12)
+  @ApiProperty({ default: 'example@gmail.com' })
   email: string;
 
   @IsString()
   @MinLength(8)
-  @ApiProperty({ default: "12345678"})
+  @ApiProperty({ default: 'ali123412' })
   password: string;
 }
